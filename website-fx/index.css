@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 13% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 13% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 13% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 220 13% 8%;
+
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 220 13% 15%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 210 40% 98%;
+
+    --radius: 0.75rem;
+    
+    /* Custom design tokens for Azeea ĀTTĀ */
+    --accent-blue: 217 91% 60%;
+    --accent-blue-muted: 217 91% 40%;
+    --cyan: 186 100% 66%;
+    --cyan-bright: 186 100% 78%;
+    --cyan-muted: 187 100% 45%;
+    --cyan-dark: 187 100% 35%;
+    --perplexity-cyan: 186 100% 66%;
+    --glass-border: 210 40% 30%;
+    --glass-bg: 220 13% 10%;
+    --hero-gradient: linear-gradient(135deg, hsl(var(--background)), hsl(220 13% 12%));
+    --card-gradient: linear-gradient(135deg, hsl(var(--card)), hsl(220 13% 12%));
+    --cyan-gradient: linear-gradient(135deg, hsl(var(--cyan-dark)), hsl(var(--cyan)));
+    --text-glow: 0 0 20px hsl(var(--primary) / 0.3);
+    --border-glow: 0 0 20px hsl(var(--accent-blue) / 0.2);
+    --cyan-glow: 0 0 20px hsl(var(--perplexity-cyan) / 0.3);
+    --portrait-light: 35 48% 70%;
+    --portrait-dark: 18 28% 24%;
+    --hero-vignette: radial-gradient(120% 80% at 50% 50%, transparent 40%, hsl(var(--background)) 100%);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Keep same colors as root for consistency */
+    --background: 220 13% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 13% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 13% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 220 13% 8%;
+
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 220 13% 15%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 210 40% 98%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Bento Grid Styles */
+.main-container {
+  @apply flex items-center justify-center min-h-screen p-4;
+  background: radial-gradient(circle at center, hsl(var(--background)) 0%, hsl(var(--card)) 100%);
+}
+
+.bento-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4;
+  grid-auto-rows: min-content;
+}
+
+.bento-item {
+  @apply relative p-6 rounded-xl border border-border/50 backdrop-blur-sm h-fit;
+  background: linear-gradient(135deg, 
+    hsl(var(--card)/0.8) 0%, 
+    hsl(var(--card)/0.4) 100%);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.bento-item::before {
+  content: '';
+  @apply absolute inset-0 rounded-xl opacity-0 pointer-events-none;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    hsl(var(--primary)/0.15) 0%,
+    transparent 50%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.bento-item:hover::before {
+  opacity: 1;
+}
+
+.bento-item:hover {
+  @apply border-primary/30 shadow-lg;
+  transform: translateY(-2px);
+}
+
+/* Homepage uses the existing dark theme and typeface. */
+.genie-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.genie-section { padding: 88px 0; scroll-margin-top: 96px; }
+.genie-heading { font-size: 40px; font-weight: 300; line-height: 1.2; text-wrap: balance; }
+.genie-copy { font-size: 20px; line-height: 1.7; color: hsl(var(--muted-foreground)); }
+.genie-emphasis { color: hsl(var(--perplexity-cyan)); }
+.genie-card { padding: 28px; border: 1px solid hsl(var(--border) / 0.6); border-radius: 8px; background: var(--card-gradient); min-width: 0; }
+.genie-number { color: hsl(var(--perplexity-cyan)); font-size: 44px; font-weight: 300; line-height: 1.15; }
+.genie-status { display: inline-block; font-size: 12px; line-height: 1.6; color: hsl(var(--perplexity-cyan)); border-top: 1px solid hsl(var(--border)); padding-top: 10px; }
+.genie-quote { font-size: 24px; font-weight: 300; line-height: 1.65; }
+.vision-portrait { background: linear-gradient(145deg, hsl(var(--portrait-light)), hsl(var(--portrait-dark))); color: hsl(var(--portrait-light)); border: 1px solid hsl(var(--portrait-light) / 0.4); }
+.genie-primary-button { position: relative; overflow: hidden; background: linear-gradient(180deg, hsl(186 100% 76%), hsl(var(--perplexity-cyan))); color: hsl(var(--primary-foreground)); box-shadow: 0 0 18px hsl(186 100% 66% / 0.45), inset 0 1px 0 hsl(0 0% 100% / 0.6); transition: box-shadow .25s ease, transform .2s ease; }
+.genie-primary-button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, hsl(0 0% 100% / 0.55) 50%, transparent 70%); transform: translateX(-120%); animation: genie-shine 3.6s ease-in-out infinite; pointer-events: none; }
+.genie-primary-button:hover { box-shadow: 0 0 32px hsl(186 100% 70% / 0.75), inset 0 1px 0 hsl(0 0% 100% / 0.7); transform: translateY(-1px); }
+.genie-primary-button:active { transform: scale(0.97); }
+@keyframes genie-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.genie-emphasis { text-shadow: 0 0 14px hsl(186 100% 66% / 0.45); }
+.genie-number { text-shadow: 0 0 18px hsl(186 100% 66% / 0.5); }
+.genie-page-enter { animation: genie-enter .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes genie-enter { from { opacity: 0; filter: blur(8px) brightness(1.6); transform: translateY(14px) scale(.995); } to { opacity: 1; filter: none; transform: none; } }
+.genie-card-link:hover, .genie-card-link:focus-visible { box-shadow: 0 0 24px hsl(186 100% 66% / 0.18); }
+@media (prefers-reduced-motion: reduce) { .genie-page-enter, .genie-primary-button::after { animation: none; } }
+.genie-primary-button:hover { background: hsl(var(--cyan-bright)); }
+.genie-hero { min-height: 560px; height: calc(100svh - 120px); max-height: 850px; }
+.genie-hero-content { height: 100%; padding-top: 100px; padding-bottom: 60px; }
+.genie-hero-heading { font-size: 72px; line-height: 1.08; text-wrap: balance; }
+.genie-card-link { transition: border-color 0.2s ease, transform 0.2s ease; }
+.genie-card-link:hover, .genie-card-link:focus-visible { border-color: hsl(var(--perplexity-cyan) / 0.6); transform: translateY(-2px); }
+.genie-page-hero { padding: 200px 0 104px; background: radial-gradient(90% 70% at 50% 0%, hsl(var(--perplexity-cyan) / 0.12), transparent 70%); }
+.genie-vignette { background: var(--hero-vignette); }
+@media (max-width: 767px) {
+  .genie-page-hero { padding: 150px 0 72px; }
+  .genie-section { padding: 60px 0; }
+  .genie-heading { font-size: 32px; }
+  .genie-copy { font-size: 18px; }
+  .genie-quote { font-size: 20px; }
+  .genie-hero-heading { font-size: 46px; }
+  .genie-number { font-size: 40px; }
+}
+@media (max-width: 380px) {
+  .genie-hero-heading { font-size: 38px; }
+}
