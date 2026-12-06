@@ -10,7 +10,7 @@ import { GENIE_FX_URL } from "@/lib/site-links";
 type P = { x: number; y: number; vx: number; vy: number; life: number; max: number; size: number; hue: number; orbit?: { cx: number; cy: number; r: number; a: number; w: number; dr: number } };
 type Ev = { k: string; x: number; y: number; s: number; p: number[][] };
 
-const FW = 48, FH = 27;
+let FW = 32, FH = 18;
 
 export default function GenieSparkles() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -25,7 +25,7 @@ export default function GenieSparkles() {
     const ps: P[] = [];
     const seen = new Set<number>();
     // the field: Genie's when connected, a local stand-in otherwise
-    let field = new Float32Array(FW * FH * 2), live = false, lastFrame = 0;
+    let field = new Float32Array(FW * FH * 2), target = new Float32Array(FW * FH * 2), live = false, lastFrame = 0;
 
     const resize = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
     resize();
@@ -78,10 +78,14 @@ export default function GenieSparkles() {
             while ((nl = buf.indexOf("\n")) >= 0) {
               const line = buf.slice(0, nl); buf = buf.slice(nl + 1);
               if (!line) continue;
-              const f = JSON.parse(line); const raw = atob(f.f); const next = new Float32Array(FW * FH * 2);
-              for (let i = 0; i < next.length; i++) { const b = raw.charCodeAt(i); next[i] = (b > 127 ? b - 256 : b) / 127; }
-              field = next; live = true; lastFrame = performance.now();
-              for (const e of f.e as Ev[]) play(e);
+              const f = JSON.parse(line);
+              if (f.f) {
+                if (f.w !== FW || f.h !== FH) { FW = f.w; FH = f.h; field = new Float32Array(FW * FH * 2); }
+                const raw = atob(f.f); const next = new Float32Array(FW * FH * 2);
+                for (let i = 0; i < next.length; i++) { const b = raw.charCodeAt(i); next[i] = (b > 127 ? b - 256 : b) / 127; }
+                target = next; live = true; lastFrame = performance.now();
+              }
+              for (const e of (f.e || []) as Ev[]) play(e);
               document.documentElement.dataset.genie = "live";
             }
           }
@@ -103,7 +107,9 @@ export default function GenieSparkles() {
     if (!reduce) { addEventListener("pointermove", move, { passive: true }); addEventListener("pointerdown", down, { passive: true }); }
 
     const tick = (now: number) => {
-      if (!live || now - lastFrame > 2000) { live = live && now - lastFrame <= 2000; if (!live) localField(now / 1000); }
+      if (live && now - lastFrame > 3000) live = false;
+      if (!live) localField(now / 1000);
+      else if (target.length === field.length) for (let i = 0; i < field.length; i++) field[i] += (target[i] - field[i]) * 0.06;
       g.clearRect(0, 0, W, H);
       g.globalCompositeOperation = "lighter";
       if (!reduce && Math.random() < 0.4) ambient();
